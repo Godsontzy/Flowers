@@ -1,0 +1,158 @@
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: #ffc0cb; /* Pink background */
+    background-image: linear-gradient(to top, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+    font-family: 'Arial', sans-serif;
+    overflow: hidden; /* Hide scrollbars */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden {
+    display: none !important;
+    opacity: 0;
+}
+
+/* Container for text */
+.container, .message-container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 40px;
+    border-radius: 20px;
+    z-index: 10; /* Make sure text is ABOVE flowers */
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: opacity 1s ease;
+}
+
+/* Start Button */
+.start-btn {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    background-color: #d32f2f;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.start-btn:hover { transform: scale(1.1); }
+
+/* --- CSS FLOWERS --- */
+
+.flower-garden {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Flowers are behind the text */
+    pointer-events: none; /* Let clicks pass through */
+}
+
+/* The Flower Container */
+.tulip {
+    position: absolute;
+    bottom: -10px; /* Start slightly below screen */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* The Stem */
+.stem {
+    width: 8px;
+    background: linear-gradient(to right, #2e8b57, #3cb371);
+    border-radius: 4px;
+    height: 0; /* Starts at 0 height */
+    animation: grow-stem 2s forwards ease-out; /* Animation */
+}
+
+/* The Flower Head */
+.flower-head {
+    position: relative;
+    width: 50px;
+    height: 60px;
+    bottom: -5px; /* Connect to stem */
+    opacity: 0; /* Invisible initially */
+    transform-origin: bottom center;
+    animation: bloom-flower 1s forwards ease-out;
+    animation-delay: 1.5s; /* Wait for stem to grow */
+}
+
+/* The Petals */
+.petal {
+    position: absolute;
+    background: linear-gradient(to top, #ff1493, #ff69b4); /* Deep pink to light pink */
+    border-radius: 50% 50% 10px 10px;
+    bottom: 0;
+    transform-origin: bottom center;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.petal-center {
+    width: 30px;
+    height: 50px;
+    left: 10px;
+    z-index: 2;
+}
+
+.petal-left {
+    width: 30px;
+    height: 45px;
+    left: 0;
+    transform: rotate(-15deg);
+    z-index: 1;
+}
+
+.petal-right {
+    width: 30px;
+    height: 45px;
+    left: 20px;
+    transform: rotate(15deg);
+    z-index: 1;
+}
+
+/* The Leaves */
+.leaf {
+    position: absolute;
+    background-color: #2e8b57;
+    width: 30px;
+    height: 10px;
+    border-radius: 0 50% 0 50%;
+    bottom: 50px; /* Attach to stem */
+    opacity: 0;
+    animation: grow-leaf 1s forwards;
+    animation-delay: 1s;
+}
+
+.leaf-left {
+    left: -25px;
+    transform: rotate(-45deg);
+}
+
+.leaf-right {
+    right: -25px;
+    transform: rotate(225deg); /* Flipped */
+}
+
+
+/* --- ANIMATIONS --- */
+
+@keyframes grow-stem {
+    0% { height: 0; }
+    100% { height: var(--stem-height); } /* Use variable for random height */
+}
+
+@keyframes bloom-flower {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes grow-leaf {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
